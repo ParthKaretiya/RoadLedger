@@ -35,7 +35,18 @@ function extractLanIp(rawUrl?: string | null): string | null {
   return host;
 }
 
+function isPrivateOrLocalUrl(url: string): boolean {
+  return /^https?:\/\/(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/i.test(
+    url
+  );
+}
+
 function resolveApiBaseUrl(): string {
+  const envUrl = process.env.EXPO_PUBLIC_API_URL?.trim();
+  if (envUrl && !isPrivateOrLocalUrl(envUrl)) {
+    return envUrl.replace(/\/+$/, '');
+  }
+
   if (Platform.OS !== 'web') {
     const scriptUrl = (
       NativeModules as { SourceCode?: { scriptURL?: string } }
@@ -57,12 +68,14 @@ function resolveApiBaseUrl(): string {
     }
   }
 
-  return process.env.EXPO_PUBLIC_API_URL || 'http://10.227.24.6:5000/api';
+  return envUrl || 'http://10.227.24.6:5000/api';
 }
 
 export const API_BASE_URL = resolveApiBaseUrl();
 
 export const SERVER_ORIGIN = API_BASE_URL.replace(/\/api\/?$/, '');
+
+const IS_REMOTE_HTTPS = API_BASE_URL.startsWith('https://');
 
 export function resolveAssetUrl(path?: string | null): string | null {
   if (!path) return null;
@@ -80,7 +93,7 @@ export function setAuthTokenHeader(token: string | null): void {
 
 export const api = createAxios({
   baseURL: API_BASE_URL,
-  timeout: 7000,
+  timeout: IS_REMOTE_HTTPS ? 25000 : 7000,
 });
 
 api.interceptors.request.use(async (config) => {
@@ -102,7 +115,9 @@ export interface HealthResponse {
 }
 
 export async function fetchHealth(): Promise<HealthResponse> {
-  const { data } = await api.get<HealthResponse>('/health', { timeout: 4000 });
+  const { data } = await api.get<HealthResponse>('/health', {
+    timeout: IS_REMOTE_HTTPS ? 20000 : 4000,
+  });
   return data;
 }
 
@@ -119,7 +134,7 @@ export async function loginRequest(
 
 export async function fetchMeRequest(): Promise<AuthUser> {
   const { data } = await api.get<{ user: AuthUser }>('/auth/me', {
-    timeout: 4500,
+    timeout: IS_REMOTE_HTTPS ? 15000 : 4500,
   });
   return data.user;
 }

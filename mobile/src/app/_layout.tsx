@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Stack, useRouter, useSegments } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import '@/services/locationTracking';
@@ -59,6 +59,10 @@ function RootNavigator() {
     }
   }, [user, isLoading, splashAnimDone, segments, router]);
 
+  const handleSplashReady = useCallback(() => {
+    setSplashAnimDone(true);
+  }, []);
+
   return (
     <>
       <Stack screenOptions={{ headerShown: false }}>
@@ -78,7 +82,7 @@ function RootNavigator() {
       </Stack>
 
       {isLoading || !splashAnimDone ? (
-        <RoadLedgerSplash onReady={() => setSplashAnimDone(true)} />
+        <RoadLedgerSplash onReady={handleSplashReady} />
       ) : null}
     </>
   );
