@@ -4,9 +4,6 @@ import { Ionicons } from '@expo/vector-icons';
 
 const TRACK_WIDTH = 200;
 
-/**
- * Animated startup splash screen matching RoadLedger's light slate & royal blue theme.
- */
 export function RoadLedgerSplash({ onReady }: { onReady?: () => void }) {
   const onReadyRef = useRef(onReady);
   useEffect(() => {

@@ -1,8 +1,5 @@
 const Vehicle = require('../models/Vehicle');
 
-/**
- * Lists all vehicles sorted by newest first.
- */
 async function listVehicles(req, res) {
   try {
     const vehicles = await Vehicle.find().sort({ createdAt: -1 });
@@ -13,9 +10,6 @@ async function listVehicles(req, res) {
   }
 }
 
-/**
- * Creates a new vehicle record.
- */
 async function createVehicle(req, res) {
   try {
     const number = String(req.body?.number || '').toUpperCase().trim();
@@ -64,9 +58,6 @@ async function createVehicle(req, res) {
   }
 }
 
-/**
- * Updates an existing vehicle record.
- */
 async function updateVehicle(req, res) {
   try {
     const updates = {};
@@ -123,9 +114,6 @@ async function updateVehicle(req, res) {
   }
 }
 
-/**
- * Deletes a vehicle record by ID.
- */
 async function deleteVehicle(req, res) {
   try {
     const vehicle = await Vehicle.findByIdAndDelete(req.params.id);

@@ -73,7 +73,7 @@ function resolveApiBaseUrl(): string {
 
 export const API_BASE_URL = resolveApiBaseUrl();
 
-export const SERVER_ORIGIN = API_BASE_URL.replace(/\/api\/?$/, '');
+const SERVER_ORIGIN = API_BASE_URL.replace(/\/api\/?$/, '');
 
 const IS_REMOTE_HTTPS = API_BASE_URL.startsWith('https://');
 

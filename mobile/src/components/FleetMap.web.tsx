@@ -62,9 +62,6 @@ interface FleetMapProps {
   style?: ViewStyle;
 }
 
-/**
- * Web-safe FleetMap implementation (avoids importing react-native-maps on web/SSR).
- */
 export function FleetMap({
   routes,
   selectedId = null,

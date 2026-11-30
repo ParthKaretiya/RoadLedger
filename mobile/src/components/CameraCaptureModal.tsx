@@ -20,10 +20,6 @@ interface CameraCaptureModalProps {
   onCapture: (uri: string) => void | Promise<void>;
 }
 
-/**
- * Reusable in-app camera capture modal that resizes and compresses
- * captured photos to JPEG quality 0.5 before handing back the file URI.
- */
 export function CameraCaptureModal({
   visible,
   title = 'Capture Photo',

@@ -57,9 +57,6 @@ function parseLocationPoint(input, fallbackLabel) {
   return { address, lat, lng };
 }
 
-/**
- * Admin creates and assigns a trip to a driver and vehicle.
- */
 async function createTrip(req, res) {
   try {
     const from = parseLocationPoint(req.body?.from, 'pickup');
@@ -222,9 +219,6 @@ async function createTrip(req, res) {
   }
 }
 
-/**
- * Admin lists all trips with optional status filter.
- */
 async function listTrips(req, res) {
   try {
     const filter = {};
@@ -250,9 +244,6 @@ async function listTrips(req, res) {
   }
 }
 
-/**
- * Driver lists trips assigned to the authenticated driver.
- */
 async function listMyTrips(req, res) {
   try {
     const trips = await Trip.find({ driver: req.user.id })
@@ -269,9 +260,6 @@ async function listMyTrips(req, res) {
   }
 }
 
-/**
- * Returns a single trip file (restricted to admin or the assigned driver).
- */
 async function getTripById(req, res) {
   try {
     const trip = await Trip.findById(req.params.id)
@@ -294,10 +282,6 @@ async function getTripById(req, res) {
   }
 }
 
-/**
- * Updates trip status while enforcing the state machine, role ownership,
- * and required vehicle condition / proof-of-delivery photos.
- */
 async function updateTripStatus(req, res) {
   try {
     const nextStatus = String(req.body?.status || '').trim();

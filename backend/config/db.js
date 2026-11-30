@@ -1,8 +1,5 @@
 const mongoose = require('mongoose');
 
-/**
- * Connects Mongoose to the MongoDB Atlas URI configured in MONGO_URI.
- */
 async function connectDB() {
   const uri = process.env.MONGO_URI;
 

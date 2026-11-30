@@ -25,10 +25,6 @@ function computeWallet(trip, expenses) {
   };
 }
 
-/**
- * Driver logs an expense with receipt photo and location tagging.
- * Runs off-route $geoNear verification and soft mileage anomaly checks for petrol.
- */
 async function addTripExpense(req, res) {
   try {
     const trip = await Trip.findById(req.params.id).populate(
@@ -204,9 +200,6 @@ async function addTripExpense(req, res) {
   }
 }
 
-/**
- * Lists all expenses and the advance wallet summary for a single trip.
- */
 async function listTripExpenses(req, res) {
   try {
     const trip = await Trip.findById(req.params.id);
@@ -235,9 +228,6 @@ async function listTripExpenses(req, res) {
   }
 }
 
-/**
- * Returns expenses and wallet balance for the driver's current/latest trip.
- */
 async function listMyExpenses(req, res) {
   try {
     const trips = await Trip.find({ driver: req.user.id }).sort({

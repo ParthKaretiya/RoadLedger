@@ -1,6 +1,3 @@
-/**
- * Creates middleware restricting access to users with one of the specified roles.
- */
 function requireRole(...allowedRoles) {
   return (req, res, next) => {
     if (!req.user) {

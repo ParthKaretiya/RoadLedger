@@ -13,9 +13,6 @@ function signToken(user) {
   );
 }
 
-/**
- * Authenticates a user by phone and password and returns a signed JWT.
- */
 async function login(req, res) {
   try {
     const phone = String(req.body?.phone || '').trim();
@@ -46,16 +43,10 @@ async function login(req, res) {
   }
 }
 
-/**
- * Returns the currently authenticated user's profile and role.
- */
 async function me(req, res) {
   return res.json({ user: req.user });
 }
 
-/**
- * Stores or updates the authenticated user's Expo push token.
- */
 async function updatePushToken(req, res) {
   try {
     const pushToken = req.body?.pushToken ? String(req.body.pushToken).trim() : null;

@@ -54,9 +54,6 @@ async function queryNominatim(q, restrictIndia) {
   return res.json();
 }
 
-/**
- * Searches real place names using OpenStreetMap Nominatim (no API key required).
- */
 async function searchPlaces(req, res) {
   try {
     const q = String(req.query?.q || '').trim();
@@ -111,10 +108,6 @@ async function searchPlaces(req, res) {
   }
 }
 
-/**
- * Computes real driving road distance and ETA via OSRM, falling back to
- * straight-line Haversine distance if OSRM is unreachable.
- */
 async function computeRoadRoute(fromLat, fromLng, toLat, toLng) {
   const straightKm = Number(
     haversineKm(fromLat, fromLng, toLat, toLng).toFixed(2)
@@ -162,9 +155,6 @@ async function computeRoadRoute(fromLat, fromLng, toLat, toLng) {
   };
 }
 
-/**
- * Endpoint returning real driving distance, ETA, and sampled road path.
- */
 async function getRoadRoute(req, res) {
   const fromLat = Number(req.query?.fromLat);
   const fromLng = Number(req.query?.fromLng);
@@ -186,9 +176,6 @@ async function getRoadRoute(req, res) {
   return res.json(route);
 }
 
-/**
- * Resolves a free-text address to `{ lat, lng }` using Nominatim, returning null if not found.
- */
 async function geocodeBestMatch(address) {
   const q = String(address || '').trim();
   if (q.length < 2) return null;

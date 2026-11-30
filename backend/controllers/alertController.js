@@ -1,10 +1,6 @@
 const { Alert } = require('../models/Alert');
 const { checkVehicleDueReminders } = require('../utils/serviceReminders');
 
-/**
- * Lists recent alerts for the admin dashboard feed, checking vehicle
- * service/insurance due dates first.
- */
 async function listAlerts(req, res) {
   try {
     await checkVehicleDueReminders();
@@ -29,9 +25,6 @@ async function listAlerts(req, res) {
   }
 }
 
-/**
- * Marks an alert as resolved.
- */
 async function resolveAlert(req, res) {
   try {
     const alert = await Alert.findByIdAndUpdate(

@@ -12,10 +12,6 @@ const RoutePoint = require('../models/RoutePoint');
 const { Expense } = require('../models/Expense');
 const { Alert } = require('../models/Alert');
 
-/**
- * Generates a minimal valid solid-color PNG buffer using Node built-in zlib
- * so seeded receipt, condition, and POD image URLs render cleanly without 404s.
- */
 function createSolidPng(width, height, [r, g, b]) {
   const signature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
 

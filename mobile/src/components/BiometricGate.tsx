@@ -11,10 +11,6 @@ import { useFocusEffect } from 'expo-router';
 import * as LocalAuthentication from 'expo-local-authentication';
 import { Ionicons } from '@expo/vector-icons';
 
-/**
- * Wraps sensitive admin screens (Reports) behind a biometric / device-passcode
- * prompt whenever the tab comes into focus or returns from background.
- */
 export function BiometricGate({ children }: { children: React.ReactNode }) {
   const [unlocked, setUnlocked] = useState(false);
   const [checking, setChecking] = useState(false);

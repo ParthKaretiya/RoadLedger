@@ -7,11 +7,6 @@ const BREADCRUMB_MIN_SECONDS = 30;
 const BREADCRUMB_MIN_METERS = 200;
 const DROP_GEOFENCE_METERS = 200;
 
-/**
- * Updates trip.currentLocation, computes incremental Haversine distanceKm,
- * throttles RoutePoint breadcrumbs (every >=30s or >=200m), and auto-triggers
- * arrived_drop when the driver enters the drop geofence.
- */
 async function postTripLocation(req, res) {
   try {
     const lat = Number(req.body?.lat);
@@ -180,9 +175,6 @@ async function postTripLocation(req, res) {
   }
 }
 
-/**
- * Returns only the active trip fields needed by the Admin live fleet map.
- */
 async function listActiveTrips(req, res) {
   try {
     const includePoints = req.query.includePoints === 'true';
@@ -253,9 +245,6 @@ async function listActiveTrips(req, res) {
   }
 }
 
-/**
- * Returns recorded RoutePoint breadcrumbs for a trip (optionally since a timestamp).
- */
 async function getTripPoints(req, res) {
   try {
     const trip = await Trip.findById(req.params.id).select('driver');

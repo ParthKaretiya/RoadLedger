@@ -5,9 +5,6 @@ function normalizePhone(raw) {
   return String(raw || '').replace(/[^\d+]/g, '').trim();
 }
 
-/**
- * Lists users (defaults to drivers) for the admin panel.
- */
 async function listUsers(req, res) {
   try {
     const role = req.query.role ? String(req.query.role) : 'driver';
@@ -20,9 +17,6 @@ async function listUsers(req, res) {
   }
 }
 
-/**
- * Creates a new driver account with a temporary password set by admin.
- */
 async function createUser(req, res) {
   try {
     const name = String(req.body?.name || '').trim();
@@ -58,9 +52,6 @@ async function createUser(req, res) {
   }
 }
 
-/**
- * Updates driver status or details by admin.
- */
 async function updateUser(req, res) {
   try {
     const updates = {};
@@ -90,9 +81,6 @@ async function updateUser(req, res) {
   }
 }
 
-/**
- * Saves the authenticated driver's uploaded license photo URL.
- */
 async function uploadLicensePhoto(req, res) {
   try {
     if (!req.file) {

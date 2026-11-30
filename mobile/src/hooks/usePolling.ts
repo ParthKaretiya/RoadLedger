@@ -2,10 +2,6 @@ import { useCallback, useEffect, useRef } from 'react';
 import { AppState } from 'react-native';
 import { useFocusEffect } from 'expo-router';
 
-/**
- * Polls `fetcher` every `intervalMs` while the screen is focused and the app
- * is active, skipping overlapping calls if a request is still in flight.
- */
 export function usePolling(
   fetcher: () => Promise<void> | void,
   intervalMs = 8000,

@@ -47,9 +47,6 @@ function computeTripSettlement(trip, expenses) {
   };
 }
 
-/**
- * Admin: detailed P&L and settlement sheet for a single trip.
- */
 async function getTripReport(req, res) {
   try {
     const trip = await Trip.findById(req.params.id)
@@ -75,10 +72,6 @@ async function getTripReport(req, res) {
   }
 }
 
-/**
- * Admin: monthly P&L summary, category breakdown, on-time rate,
- * driver trust-score leaderboard, and settled/completed trip list.
- */
 async function getMonthlyReport(req, res) {
   try {
     const now = new Date();
@@ -286,9 +279,6 @@ async function getMonthlyReport(req, res) {
   }
 }
 
-/**
- * Driver: past completed/settled/rejected trips and earnings summary.
- */
 async function getDriverHistory(req, res) {
   try {
     const trips = await Trip.find({

@@ -10,9 +10,6 @@ function isExpoPushToken(token) {
   );
 }
 
-/**
- * Dispatches push notifications to one or more Expo push tokens via Expo's Push API.
- */
 async function sendExpoPush(tokens, { title, body, data = {} }) {
   const validTokens = [...new Set((tokens || []).filter(isExpoPushToken))];
   if (validTokens.length === 0) return { sent: 0 };

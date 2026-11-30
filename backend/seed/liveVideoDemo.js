@@ -50,13 +50,6 @@ function buildWaypoints(trip) {
   return pts;
 }
 
-/**
- * Streams a realistic live trip lifecycle into MongoDB while you record a demo video:
- * 1) Accepts & starts the target trip (default TR-5590, or most recent active/assigned trip)
- * 2) Streams highway GPS waypoints so the Admin Dashboard auto-focuses and moves live
- * 3) Injects a mid-route fuel receipt + off-route alert badge
- * 4) Triggers geofence arrival (`arrived_drop`) at the destination
- */
 async function runLiveVideoDemo() {
   const opts = parseArgs(process.argv.slice(2));
   const ok = await connectDB();

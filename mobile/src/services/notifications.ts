@@ -32,10 +32,6 @@ async function getNotificationsModule(): Promise<NotificationsModule | null> {
   }
 }
 
-/**
- * Requests push permissions, retrieves the Expo push token on physical devices,
- * and saves it to the backend user document.
- */
 export async function registerPushNotifications(): Promise<string | null> {
   if (Platform.OS === 'web' || !Device.isDevice) {
     return null;
@@ -83,9 +79,6 @@ export async function registerPushNotifications(): Promise<string | null> {
   }
 }
 
-/**
- * Safely subscribes to notification taps containing a `tripId` payload.
- */
 export function subscribeToNotificationTap(
   onTripId: (tripId: string) => void
 ): () => void {

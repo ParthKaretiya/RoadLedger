@@ -6,10 +6,6 @@ const DUE_WARNING_DAYS = 7;
 const REMINDER_COOLDOWN_MS = 5 * 60 * 1000;
 let lastCheckedAtMs = 0;
 
-/**
- * Checks active vehicles for service or insurance due within 7 days (or overdue)
- * and creates unresolved alerts + sends admin push reminders once per vehicle/type.
- */
 async function checkVehicleDueReminders() {
   const nowMs = Date.now();
   if (nowMs - lastCheckedAtMs < REMINDER_COOLDOWN_MS) {

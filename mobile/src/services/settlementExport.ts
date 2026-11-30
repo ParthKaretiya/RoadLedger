@@ -4,7 +4,7 @@ import * as Print from 'expo-print';
 import * as Sharing from 'expo-sharing';
 import { TripSettlementReport } from '@/types/fleet';
 
-export function formatSettlementText(report: TripSettlementReport): string {
+function formatSettlementText(report: TripSettlementReport): string {
   const { trip, settlement } = report;
   const balanceLine =
     settlement.remainingAdvance >= 0
@@ -40,7 +40,7 @@ function escapeHtml(text: string): string {
     .replace(/>/g, '&gt;');
 }
 
-export function buildSettlementHtml(report: TripSettlementReport): string {
+function buildSettlementHtml(report: TripSettlementReport): string {
   const { trip, settlement, expenses } = report;
   const balanceText =
     settlement.remainingAdvance >= 0

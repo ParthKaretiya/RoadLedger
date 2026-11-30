@@ -6,10 +6,6 @@ const OFF_ROUTE_KM_THRESHOLD = 5;
 const LOW_GPS_ACCURACY_METERS = 150;
 const MILEAGE_TOLERANCE_RATIO = 0.7;
 
-/**
- * Checks whether a petrol bill's coordinates are off the trip's recorded route
- * using MongoDB's $geoNear query on the RoutePoint 2dsphere index.
- */
 async function checkOffRouteFuel({ trip, lat, lng, accuracy }) {
   const lowConfidenceGps =
     typeof accuracy === 'number' && accuracy > LOW_GPS_ACCURACY_METERS;
@@ -72,10 +68,6 @@ async function checkOffRouteFuel({ trip, lat, lng, accuracy }) {
   };
 }
 
-/**
- * Compares total petrol claimed on a trip against distanceKm / vehicle.avgKmPerL
- * and returns a soft alert payload if consumption is significantly worse than expected.
- */
 async function checkMileageAnomaly({ trip, vehicle, addedLitres }) {
   if (
     !vehicle ||

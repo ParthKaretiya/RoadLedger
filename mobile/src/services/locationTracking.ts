@@ -91,10 +91,6 @@ export interface TrackingStartResult {
   geofencingStarted: boolean;
 }
 
-/**
- * Requests location permissions and upgrades tracking to background updates
- * with a foreground service notification plus optional drop-point geofence.
- */
 export async function startTripTracking(
   trip: Trip
 ): Promise<TrackingStartResult> {
@@ -166,9 +162,6 @@ export async function startTripTracking(
   };
 }
 
-/**
- * Stops active background location updates and drop geofences.
- */
 export async function stopTripTracking(): Promise<void> {
   await setStoredActiveTripId(null);
   if (Platform.OS === 'web') return;
@@ -196,10 +189,6 @@ export async function stopTripTracking(): Promise<void> {
   }
 }
 
-/**
- * Builds a simulator path using the planned OSRM highway waypoints when available,
- * falling back to linear interpolation between pickup and drop coordinates.
- */
 export function buildSimulatorPath(trip: Trip, steps = 10): { lat: number; lng: number }[] {
   if (Array.isArray(trip.plannedPath) && trip.plannedPath.length >= 2) {
     const path = trip.plannedPath;

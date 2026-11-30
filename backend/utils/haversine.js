@@ -4,9 +4,6 @@ function toRadians(deg) {
   return (deg * Math.PI) / 180;
 }
 
-/**
- * Computes great-circle distance in kilometers between two coordinates.
- */
 function haversineKm(lat1, lng1, lat2, lng2) {
   if (
     !Number.isFinite(lat1) ||
